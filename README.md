@@ -1,49 +1,77 @@
 # TechStore Checkout
 
-Full stack application for product checkout, credit card
-payments and stock management.
+Developed by David Barrera
 
-## Tech Stack
+Full stack application for purchasing technology products with credit card payments, transaction management and stock control.
 
-- React and TypeScript
-- Redux Toolkit
-- NestJS
-- PostgreSQL
-- TypeORM
-- Docker
-- Jest
+## Live application
 
-## Requirements
+- Frontend: https://techstore-web-n6kn.onrender.com
+- Backend: https://techstore-checkout.onrender.com/api/products
+- Swagger: https://techstore-checkout.onrender.com/api/docs
 
-- Node.js 22
-- npm
-- Docker and Docker Compose
+## Technologies
+
+- Frontend: React, TypeScript, Redux Toolkit, Axios and Vite.
+- Backend: NestJS, TypeScript, TypeORM and PostgreSQL.
+- Testing: Jest.
+- Deployment: Render and Neon.
 
 ## Local setup
 
-Copy .env.example to .env and configure the database credentials.
+Requirements: Node.js 22, npm and Docker.
 
-Start PostgreSQL:
+Configure the environment variables using the `.env.example` files.
 
-    docker compose up -d
+Start PostgreSQL from the root directory:
 
-Start the backend:
+```bash
+docker compose up -d
+```
 
-    cd backend
-    npm install
-    npm run start:dev
+Backend:
 
-Start the frontend in another terminal:
+```bash
+cd backend
+npm install
+npm run migration:run
+npm run start:dev
+```
 
-    cd frontend
-    npm install
-    npm run dev
+Frontend:
 
-## Local URLs
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-- Frontend: http://localhost:5173
-- Backend: http://localhost:3000
+## Architecture
 
-## Database
+The backend uses Hexagonal Architecture, Ports and Adapters, and Railway Oriented Programming (ROP).
 
-PostgreSQL 17 running in Docker on port 5433.
+The frontend uses Redux Toolkit for checkout state management and sessionStorage for transaction recovery.
+
+## Data model
+
+- Products: id, name, description, price, stock and image.
+- Customers: id, full name, email and phone number.
+- Transactions: id, product_id, customer_id, reference, amounts, status and delivery information.
+- Deliveries: id, transaction_id and status.
+
+Each transaction belongs to a customer and a product. Approved transactions generate a delivery and update product stock.
+
+## Tests
+
+- Backend: 47 tests passed.
+- Frontend: 34 tests passed.
+
+Run `npm run test:cov` in each project to check test coverage.
+
+## Notes
+
+- Payments run in Sandbox mode using test cards.
+- The API uses HTTPS, Helmet, CORS and request validation.
+- Credit card details are not stored.
+- The backend may take longer to respond after inactivity due to free hosting limitations.
+- Uncertain payments without a provider transaction ID require manual reconciliation.
