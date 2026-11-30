@@ -17,8 +17,8 @@ describe('CustomersService', () => {
 
   it('should create a customer', async () => {
     const customer = {
-      fullName: 'John Smith',
-      email: 'john@example.com',
+      fullName: 'David Barrera',
+      email: 'david@example.com',
       phoneNumber: '3001234567',
     };
 
@@ -32,14 +32,14 @@ describe('CustomersService', () => {
     repository.create.mockResolvedValue(customerId);
 
     await service.create({
-      fullName: ' John Smith ',
-      email: ' JOHN@EXAMPLE.COM ',
+      fullName: ' David Barrera ',
+      email: ' David@Prueba.com ',
       phoneNumber: ' 3001234567 ',
     });
 
     expect(repository.create).toHaveBeenCalledWith({
-      fullName: 'John Smith',
-      email: 'john@example.com',
+      fullName: 'David Barrera',
+      email: 'David@Prueba.com',
       phoneNumber: '3001234567',
     });
   });
@@ -49,8 +49,8 @@ describe('CustomersService', () => {
 
     await expect(
       service.create({
-        fullName: 'John Smith',
-        email: 'john@example.com',
+        fullName: 'David Barrera',
+        email: 'David@Prueba.com',
         phoneNumber: '3001234567',
       }),
     ).rejects.toThrow('Database error');
