@@ -63,10 +63,12 @@ Each transaction belongs to a customer and a product. Approved transactions gene
 
 ## Tests
 
-- Backend: 47 tests passed.
-- Frontend: 34 tests passed.
+- Backend: 47 tests passed, 84.10% line coverage.
+- Frontend: 34 tests passed, 89.25% line coverage.
 
 Run `npm run test:cov` in each project to check test coverage.
+
+Coverage excludes backend module configuration, entry point, data source and migrations, as well as frontend entry point and type definitions.
 
 ## Notes
 
