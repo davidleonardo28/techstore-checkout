@@ -12,7 +12,7 @@ import { PaymentsModule } from './payments/payments.module';
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
-      envFilePath: ['.env', '../.env'],
+      envFilePath: process.env.ENV_FILE || ['.env', '../.env'],
     }),
     TypeOrmModule.forRootAsync({
       inject: [ConfigService],
@@ -23,6 +23,7 @@ import { PaymentsModule } from './payments/payments.module';
         username: config.getOrThrow<string>('DB_USER'),
         password: config.getOrThrow<string>('DB_PASSWORD'),
         database: config.getOrThrow<string>('DB_NAME'),
+        ssl: config.get<string>('DB_SSL') === 'true',
         autoLoadEntities: true,
         synchronize: false,
       }),
